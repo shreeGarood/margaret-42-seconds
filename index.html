@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Margaret's 42 Seconds</title>
+  <meta name="description" content="A blood pressure reading, an AI and a doctor's phone. Build the 42 seconds yourself in FHIR, then walk it backwards like a regulator.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#video">Margaret's 42 seconds</a>
+      <nav class="steps-nav" id="nav" aria-label="Session sections">
+        <a href="#video">Film</a>
+        <a href="#brief">The brief</a>
+        <a href="#scene">Set up</a>
+        <a href="#reading"><b>1</b> Reading</a>
+        <a href="#verdict"><b>2</b> AI</a>
+        <a href="#reply">Reply</a>
+        <a href="#walk"><b>3</b> Walk back</a>
+        <a href="#limits">Limits</a>
+        <a href="#close">Close</a>
+      </nav>
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="band hero" id="video">
+      <div class="wrap">
+        <p class="eyebrow">Invented patient · invented hospital · real FHIR</p>
+        <h1>23:47. A cuff reads 182 over 110.<br>42 seconds later, a doctor's phone lights up.</h1>
+        <p class="lede">Nobody in this story opens a database. Watch what happened, then build it yourself.</p>
+        <div class="film">
+          <video controls preload="none" playsinline poster="media/poster.jpg">
+            <source src="media/margaret-42s.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="brief">
+      <div class="wrap">
+        <p class="eyebrow">How the work actually arrives</p>
+        <h2>No ticket. No spec. One sentence from a clinician.</h2>
+        <p class="sub">Click each phrase to hear it the way an engineer has to.</p>
+        <blockquote class="sentence" id="sentence"></blockquote>
+        <div class="heard" id="heard"></div>
+      </div>
+    </section>
+
+    <div class="wrap lab">
+      <div class="lab-main">
+        <section class="band-in" id="scene">
+          <p class="eyebrow">Set up · 2 minutes</p>
+          <h2>Pick where your record lives</h2>
+          <div id="scene-body"></div>
+        </section>
+
+        <section class="band-in" id="reading">
+          <p class="eyebrow">Your first call · 23:47:00</p>
+          <h2><span class="num">1</span> The cuff sends a reading</h2>
+          <p class="sub">You are the cuff. Change the numbers and watch the resource change with them. Then send it.</p>
+          <div id="reading-body"></div>
+        </section>
+
+        <section class="band-in" id="verdict">
+          <p class="eyebrow">Your second call · 23:47:31</p>
+          <h2><span class="num">2</span> The AI gives an opinion. You make it a record.</h2>
+          <p class="sub">An opinion in a log file helps nobody. An opinion in FHIR can be found, questioned and traced.</p>
+          <div id="verdict-body"></div>
+        </section>
+
+        <section class="band-in" id="reply">
+          <p class="eyebrow">The twist · 23:53:58</p>
+          <h2>Margaret writes back</h2>
+          <p class="sub">You are Margaret now. Say how you feel. Then try saying your chest hurts.</p>
+          <div id="reply-body"></div>
+        </section>
+
+        <section class="band-in" id="walk">
+          <p class="eyebrow">Your third call · six months later</p>
+          <h2><span class="num">3</span> Walk it backwards</h2>
+          <p class="sub">You are the regulator. Your question: why did a machine wake a doctor at midnight? No log files. You may only follow references.</p>
+          <div id="walk-body"></div>
+        </section>
+      </div>
+
+      <aside class="record" aria-label="The record so far">
+        <div class="card record-card">
+          <div class="record-head">
+            <h3>The record so far</h3>
+            <span class="count" id="record-count">0 resources</span>
+          </div>
+          <p class="muted small" id="record-empty">Everything you and the system write appears here, with what it points at.</p>
+          <ol class="record-list" id="record-list"></ol>
+        </div>
+      </aside>
+    </div>
+
+    <section class="band" id="limits">
+      <div class="wrap">
+        <p class="eyebrow">Knowing where the line is, is the job</p>
+        <h2>FHIR holds what happened. Not how the model thinks.</h2>
+        <p class="sub">Six things an AI product has to keep somewhere. Where does each one live?</p>
+        <div id="limits-body"></div>
+      </div>
+    </section>
+
+    <section class="band closing" id="close">
+      <div class="wrap">
+        <p class="eyebrow">One last thing</p>
+        <h2>FHIR was ready for AI before the AI showed up</h2>
+        <div class="timeline">
+          <div class="tl-item"><span class="tl-year">2018</span><p><strong>FHIR R4 is published.</strong> It already has a place for a machine's opinion (RiskAssessment), its confidence (probability), its evidence (basis), its identity (Device) and its paper trail (Provenance).</p></div>
+          <div class="tl-item"><span class="tl-year">2022</span><p><strong>ChatGPT launches.</strong> Everyone starts asking how to make AI accountable in healthcare.</p></div>
+          <div class="tl-item now"><span class="tl-year">Today</span><p><strong>You just did it.</strong> Three calls by hand, and every decision in the record can be traced to a reading, a rule or a named piece of software.</p></div>
+        </div>
+        <p class="closing-line">Six months from now someone will ask why a machine woke a doctor at midnight. If the answer is "let me check the logs", you have already lost. Ours is already in the record.</p>
+        <div id="close-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>Margaret, Dr Okafor and the hospital are invented. The thresholds here are for teaching and are not clinical guidance. Your Client ID and Secret stay in this browser tab and go only to the FHIR server you connect to.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
